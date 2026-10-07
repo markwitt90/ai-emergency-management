@@ -40,8 +40,10 @@ Independent source and feature review remains pending. The 21 matched events are
 
 Sources: [NIST main report](https://doi.org/10.6028/NIST.TN.2252) and [data supplement](https://doi.org/10.6028/NIST.TN.2252sup). The CSVs are research extractions from those reports. Source references, unknown values and checksums are retained. No PDF is bundled.
 
-## Five-event policy RAG demonstration
+## Five-event policy demonstration
 
-Section 11 runs five source-linked requests through policy retrieval, actual pretrained FLAN-T5-small explanations, explicit need/urgency rules and a synthetic three-unit queue. The default recomputes retrieval and uses cached outputs from the pinned model and exact prompt. For fresh generation, install `requirements-rag.txt` and set `RUN_LIVE_GENERATION=True`. Model weights are downloaded separately.
+The report follows five source-linked requests from known facts to a proposed need, cited policy guidance and a notional resource assignment. Lookup questions follow the reported need. The displayed guidance is a concise, curated paraphrase of the retrieved source, with a page citation and an applicability limit. An unsupported question, missing passage or changed source record sends the case to review.
 
-Priority follows reported circumstances: immediate fire/escape danger or a reported critical medical condition ranks above unspecified medical or mobility needs. Unknown severity and people counts stay unknown. These are provisional research rules. The small model sometimes gives incomplete answers; the notebook shows the actual drafts and review notes. Generated text does not authorize assignments. Unit capabilities, authorization flags and durations are simulation assumptions. This demonstrates integration, not trained-tree accuracy or faster historical aid.
+The pretrained FLAN-T5-small model also produces draft explanations. Those drafts sometimes omit useful policy details, so they remain in [the supporting model audit](model_audit.json), rather than driving recommendations. They are not substituted for the source-derived guidance. Set `RUN_LIVE_GENERATION=True` after installing `requirements-rag.txt` to generate fresh drafts; default execution uses the exact cached model outputs.
+
+Priority follows reported circumstances. All three resource slots, authorizations and busy durations are scenario assumptions. The demonstration tests integration and explains its reasoning; it does not establish real-world policy compliance or faster aid. A trained decision tree and held-out evaluation remain the next modeling step.

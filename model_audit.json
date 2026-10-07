@@ -1,0 +1,518 @@
+{
+  "purpose": "Supporting review record for the concise Camp Fire notebook",
+  "review_method": "Two collaborating coding agents challenged source support, runtime behavior and report claims; independent team/domain review remains pending.",
+  "model": {
+    "name": "google/flan-t5-small",
+    "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+    "role": "Produces draft explanations from retrieved context; incomplete drafts retained here, not used for recommendations"
+  },
+  "displayed_policy_guidance": "Curated source-derived paraphrases; retrieval must return the specified unchanged passage and citation metadata. This is a closed set of reviewed question templates, not general semantic validation.",
+  "limitations": "Selected demonstration; synthetic resources; no fitted classifier or historical improvement claim",
+  "boundary_checks": [
+    "changed passage or citation -> review",
+    "unreviewed question -> review",
+    "no policy -> review",
+    "unknown/false unit authorization -> no assignment",
+    "wrong capability -> no assignment",
+    "queue timeout -> review, not automatic county escalation"
+  ],
+  "next_evaluation": "Review source/feature labels, reserve chronological event groups, evaluate classifier and retrieval separately, compare identical resource scenarios, then run a timed human decision exercise.",
+  "outcomes": [
+    {
+      "event_id": 13,
+      "arrival": "2018-11-08 08:00:00",
+      "class": "Assistance",
+      "need": "transport",
+      "rule": "D4: reported transport need",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-REQUEST"
+      ],
+      "authorization_status": "scenario assumption only; real assignment requires verified delegation",
+      "urgency_rank": 3,
+      "urgency_rule": "U3: assistance requested; urgency details require clarification",
+      "critical_condition_reported": "unknown",
+      "criticality_basis": "Not established",
+      "people_at_immediate_risk": null,
+      "facts": {
+        "reported_fire_threat": "unknown",
+        "reported_escape_blocked": "unknown",
+        "transport_needed": "yes",
+        "mobility_assistance_needed": "unknown",
+        "medical_concern": "unknown",
+        "reported_setting": "unknown",
+        "evacuation_assistance_reported": "yes"
+      },
+      "fact_ids": [
+        "F-A020-02-transport_needed",
+        "F-A020-02-evacuation_assistance_reported"
+      ],
+      "status": "recommended_assignment",
+      "unit": "T1",
+      "response_start": "2018-11-08 08:00:00",
+      "wait_minutes": 0.0,
+      "release": "2018-11-08 08:30:00"
+    },
+    {
+      "event_id": 16,
+      "arrival": "2018-11-08 08:07:00",
+      "class": "Medical",
+      "need": "medical",
+      "rule": "D2: reported medical concern",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-MEDICAL"
+      ],
+      "authorization_status": "scenario assumption only; real assignment requires verified delegation",
+      "urgency_rank": 2,
+      "urgency_rule": "U2: reported medical or mobility need; criticality not established",
+      "critical_condition_reported": "unknown",
+      "criticality_basis": "Not established",
+      "people_at_immediate_risk": null,
+      "facts": {
+        "reported_fire_threat": "unknown",
+        "reported_escape_blocked": "unknown",
+        "transport_needed": "unknown",
+        "mobility_assistance_needed": "unknown",
+        "medical_concern": "yes",
+        "reported_setting": "unknown",
+        "evacuation_assistance_reported": "unknown"
+      },
+      "fact_ids": [
+        "F-A021-20-medical_concern"
+      ],
+      "status": "recommended_assignment",
+      "unit": "M1",
+      "response_start": "2018-11-08 08:07:00",
+      "wait_minutes": 0.0,
+      "release": "2018-11-08 08:52:00"
+    },
+    {
+      "event_id": 17,
+      "arrival": "2018-11-08 08:11:00",
+      "class": "Entrapment",
+      "need": "rescue",
+      "rule": "D1: reported fire AND blocked escape",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "P-COORD"
+      ],
+      "authorization_status": "scenario assumption only; real assignment requires verified delegation",
+      "urgency_rank": 1,
+      "urgency_rule": "U1: reported immediate fire/escape danger or critical medical condition",
+      "critical_condition_reported": "unknown",
+      "criticality_basis": "Not established",
+      "people_at_immediate_risk": null,
+      "facts": {
+        "reported_fire_threat": "yes",
+        "reported_escape_blocked": "yes",
+        "transport_needed": "unknown",
+        "mobility_assistance_needed": "unknown",
+        "medical_concern": "unknown",
+        "reported_setting": "unknown",
+        "evacuation_assistance_reported": "unknown"
+      },
+      "fact_ids": [
+        "F-A022-13-reported_fire_threat",
+        "F-A022-13-reported_escape_blocked"
+      ],
+      "status": "recommended_assignment",
+      "unit": "R1",
+      "response_start": "2018-11-08 08:11:00",
+      "wait_minutes": 0.0,
+      "release": "2018-11-08 08:41:00"
+    },
+    {
+      "event_id": 27,
+      "arrival": "2018-11-08 08:39:00",
+      "class": "Assistance",
+      "need": "assisted_transport",
+      "rule": "D3: reported mobility assistance",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-QUALIFY"
+      ],
+      "authorization_status": "scenario assumption only; real assignment requires verified delegation",
+      "urgency_rank": 2,
+      "urgency_rule": "U2: reported medical or mobility need; criticality not established",
+      "critical_condition_reported": "unknown",
+      "criticality_basis": "Not established",
+      "people_at_immediate_risk": null,
+      "facts": {
+        "reported_fire_threat": "unknown",
+        "reported_escape_blocked": "unknown",
+        "transport_needed": "unknown",
+        "mobility_assistance_needed": "yes",
+        "medical_concern": "unknown",
+        "reported_setting": "unknown",
+        "evacuation_assistance_reported": "yes"
+      },
+      "fact_ids": [
+        "F-A027-20-mobility_assistance_needed",
+        "F-A027-20-evacuation_assistance_reported"
+      ],
+      "status": "recommended_assignment",
+      "unit": "T1",
+      "response_start": "2018-11-08 08:39:00",
+      "wait_minutes": 0.0,
+      "release": "2018-11-08 09:09:00"
+    },
+    {
+      "event_id": 21,
+      "arrival": "2018-11-08 08:26:00",
+      "class": "Medical",
+      "need": "medical",
+      "rule": "D2: reported medical concern",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-MEDICAL"
+      ],
+      "authorization_status": "scenario assumption only; real assignment requires verified delegation",
+      "urgency_rank": 1,
+      "urgency_rule": "U1: reported immediate fire/escape danger or critical medical condition",
+      "critical_condition_reported": "yes",
+      "criticality_basis": "Reported heart attack; provisional research criticality label",
+      "people_at_immediate_risk": null,
+      "facts": {
+        "reported_fire_threat": "unknown",
+        "reported_escape_blocked": "unknown",
+        "transport_needed": "unknown",
+        "mobility_assistance_needed": "unknown",
+        "medical_concern": "yes",
+        "reported_setting": "unknown",
+        "evacuation_assistance_reported": "unknown"
+      },
+      "fact_ids": [
+        "F-A024-17-medical_concern"
+      ],
+      "status": "recommended_assignment",
+      "unit": "M1",
+      "response_start": "2018-11-08 08:52:00",
+      "wait_minutes": 26.0,
+      "release": "2018-11-08 09:37:00"
+    }
+  ],
+  "answers": [
+    {
+      "event_id": 13,
+      "question": "What information should a request for evacuation transport resources include?",
+      "passages": [
+        {
+          "passage_id": "N-REQUEST",
+          "document_id": "nims2017",
+          "edition": "2017",
+          "pdf_page": 23,
+          "heading": "Resource Requests",
+          "text": "Organizations that request resources should provide enough detail to ensure that those receiving the request understand what is needed. Using NIMS resource names and types helps ensure that requests are clearly communicated and understood. Requesting organizations should include the following information in the request: \u2022 Detailed item description including quantity, kind, and type, if known, or a description of required capability and/or intended use if not; \u2012 If suitable substitute resources or preferred sources exist, these should also be indicated; \u2012 If the resource is not a common or standard incident resource, then the requestor should provide detailed specifications; \u2022 Required arrival date and time; \u2022 Required delivery or reporting location; \u2022 The position title of the individual to whom the resource should report; and \u2022 Any incident-specific health or safety concerns (e.g., vaccinations, adverse living/working conditions, or identified environmental hazards).",
+          "text_kind": "verbatim federal policy excerpt",
+          "source_url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+          "source_pdf_sha256": "5496c912f312ffac5547ede249e9aec590ec2d176c260d243cdb6391ed702930",
+          "retrieval_score": 0.1795
+        },
+        {
+          "passage_id": "N-TRACK",
+          "document_id": "nims2017",
+          "edition": "2017",
+          "pdf_page": 26,
+          "heading": "Tracking and reporting",
+          "text": "Incident managers use established procedures to track resources from mobilization through demobilization. Resource tracking occurs prior to, during, and after an incident. This process helps staff prepare to receive and use resources; tracks resource location; facilitates the safety and security of personnel, equipment, teams, and facilities; and enables effective resource coordination and movement. Information Management Systems for Resource Management Information management systems enhance resource status information flow by providing real-time data to jurisdictions, incident personnel, and their affiliated organizations. Information management systems used to support resource management include location-enabled situational awareness and decision support tools with resource tracking that links to the entity\u2019s resource inventory(s).",
+          "text_kind": "verbatim federal policy excerpt",
+          "source_url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+          "source_pdf_sha256": "5496c912f312ffac5547ede249e9aec590ec2d176c260d243cdb6391ed702930",
+          "retrieval_score": 0.1313
+        }
+      ],
+      "draft": "NIMS resource names and types",
+      "mode": "cached pretrained-model output; retrieval recomputed",
+      "key": "0ebcc2b6ec718c5615c7ee8964b222016fc4c14c97517fa71adff5c5d3563e65",
+      "policy_explanation": "Describe the required capability and quantity, required arrival time and destination, receiving position, and incident-specific safety concerns; identify substitutes or special specifications when relevant.",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-REQUEST"
+      ],
+      "policy_limit": "These are request-content requirements. The event record does not establish every required field or approval.",
+      "explanation_kind": "Curated source-derived paraphrase; not a generated-model answer",
+      "review_status": "draft requires review; citations show retrieved evidence, not automatic claim verification"
+    },
+    {
+      "event_id": 16,
+      "question": "Which section provides medical services to evacuees: Operations or Logistics?",
+      "passages": [
+        {
+          "passage_id": "N-MEDICAL",
+          "document_id": "nims2017",
+          "edition": "2017",
+          "pdf_page": 106,
+          "heading": "Medical services for affected civilians",
+          "text": "Medical Unit provides medical services for incident personnel. Providing medical services for people affected by the incident (e.g., evacuees and persons at shelters) is a tactical activity for which the Operations Section, not the Logistics Section, is responsible.",
+          "text_kind": "verbatim federal policy excerpt",
+          "source_url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+          "source_pdf_sha256": "5496c912f312ffac5547ede249e9aec590ec2d176c260d243cdb6391ed702930",
+          "retrieval_score": 0.5876
+        }
+      ],
+      "draft": "Operations",
+      "mode": "cached pretrained-model output; retrieval recomputed",
+      "key": "dd143d8fe39a8e16a3a83db8823440f1efcd1bdea6bf7be0c72e2b0eaca309d6",
+      "policy_explanation": "Medical services for affected civilians are an Operations responsibility; the Logistics Medical Unit provides services for incident personnel.",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-MEDICAL"
+      ],
+      "policy_limit": "This identifies an ICS function, not a particular medical unit, clinical triage rule, or authorization to dispatch.",
+      "explanation_kind": "Curated source-derived paraphrase; not a generated-model answer",
+      "review_status": "draft requires review; citations show retrieved evidence, not automatic claim verification"
+    },
+    {
+      "event_id": 17,
+      "question": "How does the town EOC support field operations when local resources are insufficient?",
+      "passages": [
+        {
+          "passage_id": "P-COORD",
+          "document_id": "paradise2011",
+          "edition": "2011",
+          "pdf_page": 49,
+          "heading": "Field and EOC coordination",
+          "text": "Field incident command directs on-scene operations. When an emergency requires more resources than the jurisdiction can provide, the town EOC supports field operations and communicates with the Butte Operational Area. The county interface connects onward to regional and state coordination.",
+          "text_kind": "Paraphrase of section 4.0; consult source for exact language",
+          "source_url": "https://www.paradiseca.gov/sites/default/files/fileattachments/community/page/22311/2011_town_of_paradise_eop_w_supporting_docs-final_1-12.pdf",
+          "source_pdf_sha256": "03a253b891c8df57696a1ed5350ec423423a61ee87b63d413d0c210e5c1850a4",
+          "retrieval_score": 0.3298
+        },
+        {
+          "passage_id": "P-STATE",
+          "document_id": "paradise2011",
+          "edition": "2011",
+          "pdf_page": 50,
+          "heading": "State and federal field coordination",
+          "text": "State or federal agencies operating in the field may coordinate with the town EOC. Their responsibilities determine their place in the incident organization.",
+          "text_kind": "Paraphrase of section 4.1.5; consult source for exact language",
+          "source_url": "https://www.paradiseca.gov/sites/default/files/fileattachments/community/page/22311/2011_town_of_paradise_eop_w_supporting_docs-final_1-12.pdf",
+          "source_pdf_sha256": "03a253b891c8df57696a1ed5350ec423423a61ee87b63d413d0c210e5c1850a4",
+          "retrieval_score": 0.2296
+        }
+      ],
+      "draft": "communicates with the Butte Operational Area",
+      "mode": "cached pretrained-model output; retrieval recomputed",
+      "key": "ad833d23807c20e9b56276c78c5906a71dc8231b7bc0a82bd77c0f0d87d6fe08",
+      "policy_explanation": "Field command directs on-scene operations. If additional resources are needed, the town EOC supports coordination through the Butte Operational Area.",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "P-COORD"
+      ],
+      "policy_limit": "This is a conditional coordination route in the 2011 plan, not evidence that this request followed it; applicability during the incident still needs confirmation.",
+      "explanation_kind": "Curated source-derived paraphrase; not a generated-model answer",
+      "review_status": "draft requires review; citations show retrieved evidence, not automatic claim verification"
+    },
+    {
+      "event_id": 21,
+      "question": "Which section provides medical services to evacuees: Operations or Logistics?",
+      "passages": [
+        {
+          "passage_id": "N-MEDICAL",
+          "document_id": "nims2017",
+          "edition": "2017",
+          "pdf_page": 106,
+          "heading": "Medical services for affected civilians",
+          "text": "Medical Unit provides medical services for incident personnel. Providing medical services for people affected by the incident (e.g., evacuees and persons at shelters) is a tactical activity for which the Operations Section, not the Logistics Section, is responsible.",
+          "text_kind": "verbatim federal policy excerpt",
+          "source_url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+          "source_pdf_sha256": "5496c912f312ffac5547ede249e9aec590ec2d176c260d243cdb6391ed702930",
+          "retrieval_score": 0.5876
+        }
+      ],
+      "draft": "Operations",
+      "mode": "cached pretrained-model output; retrieval recomputed",
+      "key": "dd143d8fe39a8e16a3a83db8823440f1efcd1bdea6bf7be0c72e2b0eaca309d6",
+      "policy_explanation": "Medical services for affected civilians are an Operations responsibility; the Logistics Medical Unit provides services for incident personnel.",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-MEDICAL"
+      ],
+      "policy_limit": "This identifies an ICS function, not a particular medical unit, clinical triage rule, or authorization to dispatch.",
+      "explanation_kind": "Curated source-derived paraphrase; not a generated-model answer",
+      "review_status": "draft requires review; citations show retrieved evidence, not automatic claim verification"
+    },
+    {
+      "event_id": 27,
+      "question": "What qualifications and jurisdiction limitations apply when assigning personnel to assistance requests?",
+      "passages": [
+        {
+          "passage_id": "N-QUALIFY",
+          "document_id": "nims2017",
+          "edition": "2017",
+          "pdf_page": 23,
+          "heading": "Qualifications and jurisdiction",
+          "text": "Personnel are assigned based on their qualifications and the needs of the incident, as well as any jurisdictional licensing requirements or limitations (i.e., personnel in some fields, including law enforcement and medicine, have limited authority outside of the jurisdiction in which they are sworn or licensed).",
+          "text_kind": "verbatim federal policy excerpt",
+          "source_url": "https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf",
+          "source_pdf_sha256": "5496c912f312ffac5547ede249e9aec590ec2d176c260d243cdb6391ed702930",
+          "retrieval_score": 0.3422
+        },
+        {
+          "passage_id": "CA-ESCALATE",
+          "document_id": "california2017",
+          "edition": "2017",
+          "pdf_page": 85,
+          "heading": "Unmet resource requests",
+          "text": "The operational area coordinates resource requests among jurisdictions. Requests for resources unavailable within the operational area are forwarded to the regional emergency operations center and mutual aid coordinators. The region coordinates across operational areas and forwards unmet regional needs to state coordination.",
+          "text_kind": "Paraphrase of printed p.69; consult source for exact language",
+          "source_url": "https://www.caloes.ca.gov/wp-content/uploads/Preparedness/Documents/California_State_Emergency_Plan_2017.pdf",
+          "source_pdf_sha256": "62818d356e803a974b9dba1f3b95152d09ea8f18de9e1e5ca592ea32823baf96",
+          "retrieval_score": 0.0804
+        }
+      ],
+      "draft": "licensing requirements or limitations",
+      "mode": "cached pretrained-model output; retrieval recomputed",
+      "key": "18c30a34da3240a5d93556380a76c83e6034e5262b58bef4f5836620d49240df",
+      "policy_explanation": "Personnel assignments depend on qualifications, incident needs, and applicable jurisdictional licensing requirements or limitations.",
+      "policy_status": "supported_guidance",
+      "supporting_passage_ids": [
+        "N-QUALIFY"
+      ],
+      "policy_limit": "The passage does not establish any modeled unit's qualifications, license, equipment, or permission to deploy.",
+      "explanation_kind": "Curated source-derived paraphrase; not a generated-model answer",
+      "review_status": "draft requires review; citations show retrieved evidence, not automatic claim verification"
+    }
+  ],
+  "trace": [
+    {
+      "time": "2018-11-08 08:00:00",
+      "event_id": 13,
+      "change": "T1 assigned until 2018-11-08 08:30:00",
+      "rule": "capability and notional authorization checked; priority then wait then event ID"
+    },
+    {
+      "time": "2018-11-08 08:00:00",
+      "event_id": "",
+      "change": "Queue: empty",
+      "resource_state": {
+        "T1": "2018-11-08 08:30:00",
+        "M1": "available",
+        "R1": "available"
+      }
+    },
+    {
+      "time": "2018-11-08 08:07:00",
+      "event_id": 16,
+      "change": "M1 assigned until 2018-11-08 08:52:00",
+      "rule": "capability and notional authorization checked; priority then wait then event ID"
+    },
+    {
+      "time": "2018-11-08 08:07:00",
+      "event_id": "",
+      "change": "Queue: empty",
+      "resource_state": {
+        "T1": "2018-11-08 08:30:00",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "available"
+      }
+    },
+    {
+      "time": "2018-11-08 08:11:00",
+      "event_id": 17,
+      "change": "R1 assigned until 2018-11-08 08:41:00",
+      "rule": "capability and notional authorization checked; priority then wait then event ID"
+    },
+    {
+      "time": "2018-11-08 08:11:00",
+      "event_id": "",
+      "change": "Queue: empty",
+      "resource_state": {
+        "T1": "2018-11-08 08:30:00",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "2018-11-08 08:41:00"
+      }
+    },
+    {
+      "time": "2018-11-08 08:26:00",
+      "event_id": "",
+      "change": "Queue: 21",
+      "resource_state": {
+        "T1": "2018-11-08 08:30:00",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "2018-11-08 08:41:00"
+      }
+    },
+    {
+      "time": "2018-11-08 08:30:00",
+      "event_id": "",
+      "change": "Queue: 21",
+      "resource_state": {
+        "T1": "available",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "2018-11-08 08:41:00"
+      }
+    },
+    {
+      "time": "2018-11-08 08:39:00",
+      "event_id": 27,
+      "change": "T1 assigned until 2018-11-08 09:09:00",
+      "rule": "capability and notional authorization checked; priority then wait then event ID"
+    },
+    {
+      "time": "2018-11-08 08:39:00",
+      "event_id": "",
+      "change": "Queue: 21",
+      "resource_state": {
+        "T1": "2018-11-08 09:09:00",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "2018-11-08 08:41:00"
+      }
+    },
+    {
+      "time": "2018-11-08 08:41:00",
+      "event_id": "",
+      "change": "Queue: 21",
+      "resource_state": {
+        "T1": "2018-11-08 09:09:00",
+        "M1": "2018-11-08 08:52:00",
+        "R1": "available"
+      }
+    },
+    {
+      "time": "2018-11-08 08:52:00",
+      "event_id": 21,
+      "change": "M1 assigned until 2018-11-08 09:37:00",
+      "rule": "capability and notional authorization checked; priority then wait then event ID"
+    },
+    {
+      "time": "2018-11-08 08:52:00",
+      "event_id": "",
+      "change": "Queue: empty",
+      "resource_state": {
+        "T1": "2018-11-08 09:09:00",
+        "M1": "2018-11-08 09:37:00",
+        "R1": "available"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "unit": "T1",
+      "capabilities": [
+        "transport",
+        "assisted_transport"
+      ],
+      "authorized": true,
+      "duration_minutes": 30
+    },
+    {
+      "unit": "M1",
+      "capabilities": [
+        "medical"
+      ],
+      "authorized": true,
+      "duration_minutes": 45
+    },
+    {
+      "unit": "R1",
+      "capabilities": [
+        "rescue"
+      ],
+      "authorized": true,
+      "duration_minutes": 30
+    }
+  ],
+  "priority": "evidence"
+}
