@@ -32,6 +32,6 @@ Full independent extraction and linkage review remains pending. Most event featu
 
 Source reports: [NIST TN 2252](https://doi.org/10.6028/NIST.TN.2252) and [NIST TN 2252 Supplement](https://doi.org/10.6028/NIST.TN.2252sup). The package contains source-preserving research extractions, not an official NIST CSV release. Preserve attribution and source limitations.
 
-## Milestone 3 scope alignment
+## Status CAO 6 Oct 2026
 
-The notebook includes an explicit crosswalk to the finalized PDF (pp.2–7 and p.9), plus `scope_alignment.json` in the package. This is the data-readiness phase, not a completed architecture: full narrative review, training/test partitions, the trained tree, RAG, fixed allocation rules, resource simulation, interactive slider and final evaluation are still pending. The comparison remains FCFS versus fixed severity versus predicted-class severity; eligibility is checked before ranking, waiting time breaks priority ties, and missing essential facts or unclear policy require human review. All PDF acceptance targets are retained as proposed targets, not claimed results. Reinforcement learning and live dispatch remain out of scope.
+This is the data-readiness phase, not a completed architecture: full narrative review, training/test partitions, the trained tree, RAG, fixed allocation rules, resource simulation, interactive slider and final evaluation are still pending. The comparison remains FCFS versus fixed severity versus predicted-class severity; eligibility is checked before ranking, waiting time breaks priority ties, and missing essential facts or unclear policy require human review.
