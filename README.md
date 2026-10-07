@@ -1,6 +1,6 @@
-# AI Emergency Management — Camp Fire evidence notebook
+# AI Emergency Management Agile Leadership Decision Framework
 
-Start with **camp_event_evidence.ipynb**. This is the Milestone 3 evidence and EDA foundation for a supervised decision tree, policy retrieval, and later simulated resource allocation. No model is trained in this version.
+Start with **camp_event_evidence.ipynb**. This is the evidence and EDA foundation for a supervised decision tree, policy retrieval, and later simulated resource allocation. 
 
 ## Run in VS Code / Jupyter
 
