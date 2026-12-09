@@ -1,4 +1,0 @@
-# Optional: fresh pretrained-model generation. Default report uses cached real outputs.
-transformers==4.57.6
-torch>=2.6,<3
-sentencepiece==0.2.2
