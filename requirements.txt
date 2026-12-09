@@ -1,0 +1,14 @@
+# CPU analysis and notebook environment (Python 3.12 recommended)
+pandas>=2.2,<3.1
+numpy>=1.26,<3
+scipy>=1.14,<2
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+joblib>=1.4,<2
+nbformat>=5,<6
+nbclient>=0.10,<1
+nbconvert>=7,<8
+ipykernel>=6,<8
+ipywidgets>=8,<9
+openpyxl>=3.1,<4
+# Qwen GPU dependencies are installed by its unchanged notebook section.

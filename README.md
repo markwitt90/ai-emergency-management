@@ -1,49 +1,57 @@
-# Camp Fire — evidence and decision support
+# Camp Fire emergency decision support
 
-The notebook explains the problem, source data, preliminary findings, narrative enrichment, historical policy and the proposed decision-support workflow. Open **camp_event_evidence.ipynb** to read the saved report or run the analysis.
+This research prototype explores whether incoming reports, historical policy and resource tracking can help emergency staff reach better-supported decisions sooner. The intended future setting is a 911 call center: call transcripts create cases, later reports update them, and an operator reviews proposed decisions. Live call transcription and operational deployment are outside this handoff.
 
-## Shared data in Google Drive
+## Start here
 
-[Open the project data folder](https://drive.google.com/drive/folders/1drSbWKHYg3x99j-fr50BAPFFkyPNDH8W).
+- **Stakeholder report:** download and open [camp_fire_decision_support.html](camp_fire_decision_support.html). It presents the supplied notebook's saved outputs without requiring Python. It is a static report, not a live dispatcher interface.
+- **Engineering notebook:** [camp_fire_decision_support.ipynb](camp_fire_decision_support.ipynb). This is a portability-only adaptation of the team notebook modified December 5, not the older November 20 all-layer notebook.
+- **Policy workbook:** [PrjC_Frameworks_wPolicyMapping_LocalPolicy.xlsx](PrjC_Frameworks_wPolicyMapping_LocalPolicy.xlsx). The LocalPolicyRules sheet contains LOCAL-001 through LOCAL-013. Source wording and review statuses remain unchanged.
+- **Research inputs and code:** [camp_fire_team_assets_2026-10-09.zip](camp_fire_team_assets_2026-10-09.zip). This required frozen dependency includes dataframes, scripts, geographic inputs, prior evaluations and source registers. Its date identifies its data/code release, not the main notebook version.
+- **Provenance:** [SOURCE_REGISTER.json](SOURCE_REGISTER.json) records source hashes, packaging changes and checks.
 
-1. Get viewer access using the Google account used for Colab. Request access from the owner if needed.
-2. Add a shortcut to the folder in **My Drive**, retaining the name **AI Emergency Management - Shared Data**.
-3. Open the notebook in Colab and run the setup cell. Authorize Drive access when prompted.
-4. The notebook reads **camp-data-2026-10-06.zip**, unpacks a working copy into the runtime, and loads the CSVs into pandas DataFrames. It does not modify the shared package.
+The repository contains one current notebook and its dependencies. Earlier root-level notebooks/packages remain available through Git history, rather than alongside the current handoff.
 
-The folder uses restricted access. Team members need explicit access or an approved access request. The Drive-mount setup is included; hosted execution has not been verified.
+## What the selected notebook demonstrates
 
-## Run locally
+The first portion reconstructs source evidence and overlapping missions, fits baseline report readers, retrieves policy, tracks finite vehicles/crews and evaluates scenario allocation. The comparison section examines text rules, supervised models and pretrained language models. The appended Qwen3-4B-Instruct-2507 prototype loads the local-policy workbook, interprets a synthetic report, returns supporting quotations and policy references, identifies missing information, and flags human review.
 
-Download the repository, use Python 3.12, and install dependencies with:
+That appended prototype is separate from the original full-event allocation replay. Its separately defined task/resource policy checks are not called by run_layer1. This selected December 5 file does not contain the real-case batch runner or human-element synthetic benchmark from the separately named all-layer notebook. We do not silently merge those versions.
 
-```text
-python -m pip install -r requirements-evidence.txt
-```
+## Read the results with the correct population
 
-Keep either **camp-data-2026-10-06.zip** or **camp-evidence-starter.zip** beside the notebook. Open the notebook in VS Code or Jupyter, select the Python kernel and run all cells. The package unpacks automatically. The complete starter also includes the editable notebook-building scripts.
+The full catalog has **198 cases**, **2,664 source observations** and **328 linked report updates** from one wildfire. The saved report-reader precision/recall/F1 comparison uses **59 later reports from 38 cases**, after earlier training and model-selection partitions. These are previously inspected development data with provisional AI-assisted annotations, not an independent operational test.
 
-## Keep changes in GitHub
+| Reader | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: |
+| Selected TF-IDF + logistic baseline | 30.6% | 45.8% | 36.7% |
+| Qwen3-4B, prompt examples and earlier context | 32.2% | 79.2% | 45.8% |
+| Text-rule benchmark | 69.6% | 66.7% | 68.1% |
 
-GitHub is the authoritative version of the notebook, code and data releases. Colab edits do not sync automatically. Use **File → Save a copy in GitHub**, or download the edited notebook and commit it for review. Refresh the shared Drive data package after an agreed data release. Do not edit a shared ZIP as a substitute for a GitHub commit.
+Those scores precede the appended 13-rule prototype. They measure need-tag agreement, not response speed, final Event Class accuracy or human-assisted decision quality. The separate Paradise-only decision-time experiment has different coverage and targets; its 96 cases without eligible intake requests are not 96 new test cases for this table.
 
-## What the report shows
+Finite resources, uncertain receipt times, provisional links and assumed travel/service durations constrain the simulation. Source-derived policy cards and generated explanations remain distinct. A relevant retrieved passage or a passing JSON/quote validator does not prove a recommendation is correct. Human review could improve the final workflow, but the selected notebook does not measure human decision-time or accuracy gains.
 
-- 198 event records, including the project's 163 Paradise records.
-- 2,664 extracted narrative observations.
-- 28 preliminary narrative matches across 21 events, including transport, mobility, medical and changing threat information.
-- Named tables and charts with takeaways: what the finding means, how it informs suggested model features, and what additional evidence is needed.
-- Historical Paradise, California and NIMS policy sources and concrete questions for policy retrieval.
-- Suggested decision-tree inputs/outputs, policy retrieval outputs and the planned historical-versus-simulated comparison.
+## Run locally in VS Code or Jupyter
 
-Independent source and feature review remains pending. The 21 matched events are a selected review sample, not a validated training set. No trained-model performance is claimed.
+1. Download the full repository ZIP or clone the repository. Keep the notebook, data ZIP and workbook together in the repository folder.
+2. Create a Python 3.12 environment and install `python -m pip install -r requirements.txt`.
+3. Open the notebook from that folder. The setup verifies the frozen archive and all 333 member hashes, then expands inputs/code into `.camp_fire_runtime/`. The original ZIP and workbook remain unchanged.
+4. Run the evidence/baseline sections in order. These analysis cells refit models and write outputs in the working directory.
+5. The appended Qwen section requires compatible CUDA hardware and installs Transformers, Accelerate and bitsandbytes in its own cell. Model weights download from Hugging Face and are not stored here. GPU compatibility and a fresh complete notebook run have not been verified for this handoff.
 
-Sources: [NIST main report](https://doi.org/10.6028/NIST.TN.2252) and [data supplement](https://doi.org/10.6028/NIST.TN.2252sup). The CSVs are research extractions from those reports. Source references, unknown values and checksums are retained. No PDF is bundled.
+The setup works locally without Google credentials when the bundled ZIP is present. If you open only the notebook in Colab, upload the ZIP and workbook into the runtime first, or use the existing authorized Drive fallback for the ZIP. Each runtime has its own working files. Colab edits do not automatically update this repository.
 
-## Five-event policy demonstration
+## Policies, data and attribution
 
-The report follows five source-linked requests from known facts to a proposed need, cited policy guidance and a notional resource assignment. Lookup questions follow the reported need. The displayed guidance is a concise, curated paraphrase of the retrieved source, with a page citation and an applicability limit. An unsupported question, missing passage or changed source record sends the case to review.
+The underlying investigation is [NIST TN 2252](https://doi.org/10.6028/NIST.TN.2252) and its [supplement](https://doi.org/10.6028/NIST.TN.2252sup). Within the unpacked archive, inspect `data/evidence/policy_register.csv`, `data/evidence/policy_passages.json`, `data/quality/source_manifest.csv`, `data/resources/`, `data/temporal_uncertainty/` and `data/geospatial/road_source_manifest.json`.
 
-The pretrained FLAN-T5-small model also produces draft explanations. Those drafts sometimes omit useful policy details, so they remain in [the supporting model audit](model_audit.json), rather than driving recommendations. They are not substituted for the source-derived guidance. Set `RUN_LIVE_GENERATION=True` after installing `requirements-rag.txt` to generate fresh drafts; default execution uses the exact cached model outputs.
+The historical policy excerpts cover Paradise EOP 2011, California SEP 2017 and NIMS 2017. Local adoption, jurisdiction and pending policy interpretations require review. The supplied workbook is preserved byte-for-byte and its hash is recorded; this does not establish that every saved output used this exact workbook revision.
 
-Priority follows reported circumstances. All three resource slots, authorizations and busy durations are scenario assumptions. The demonstration tests integration and explains its reasoning; it does not establish real-world policy compliance or faster aid. A trained decision tree and held-out evaluation remain the next modeling step.
+Map data: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright). The source archive retains the geographic attribution and provenance. No LLM weights, Python environments, credentials or source PDFs are included.
+
+This is a research and stakeholder-review prototype. It has no live dispatch authority and establishes no real-world lives saved, property protected or faster aid.
+
+## Sharing and version control
+
+The GitHub repository remains private. A stakeholder needs repository access to use its links or can receive a downloaded repository ZIP through an authorized channel. This handoff does not change sharing or repository visibility. Keep stakeholder feedback and proposed code changes in GitHub so the team has one authoritative version.

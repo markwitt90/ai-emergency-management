@@ -1,0 +1,8 @@
+.camp_fire_runtime/
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+hf-cache/
+.env
+*.key
+*.pem

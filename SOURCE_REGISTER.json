@@ -1,0 +1,102 @@
+{
+  "selected_source": {
+    "filename": "Copy_of_camp_fire_team_colab.ipynb",
+    "drive_modified_date": "December 5, 2026, as shown in Drive",
+    "drive_folder": "https://drive.google.com/drive/folders/1drSbWKHYg3x99j-fr50BAPFFkyPNDH8W",
+    "sha256": "fb4558c26ed5b225370eee5841b3bda3aba9edf214e73cda1b47814af6facd22",
+    "fresh_download_matches_previously_reviewed_copy": true,
+    "cells": 89
+  },
+  "excluded_notebook_variant": "camp_fire_notebook_with_all_layer_llms.ipynb (Drive modified November 20; not selected by user)",
+  "changes": [
+    {
+      "cell": 0,
+      "reason": "Stakeholder opening and saved-output/runtime explanation"
+    },
+    {
+      "cell": 1,
+      "reason": "Add openpyxl Excel reader dependency"
+    },
+    {
+      "cell": 2,
+      "reason": "Prefer bundled checksum-verified data archive, retain original authorized Colab fallback"
+    },
+    {
+      "cell": 68,
+      "reason": "Read the supplied workbook from the prepared working directory"
+    }
+  ],
+  "unchanged_scientific_cell_sources": true,
+  "compiled_code_cells": 41,
+  "validation": "Notebook schema, code syntax, selected source hash, policy IDs/columns and archive hashes checked. No retraining or simulation execution.",
+  "saved_outputs": "Copied from selected source. The stale credential error on the replaced loader cell was cleared. All other saved outputs retained.",
+  "source_notebooks_unchanged": true,
+  "workbook": {
+    "bytes": 53021,
+    "sha256": "69f434f3223c45511a5fffa52046a1b6c2d7d688e7675f5f1f8eb290d99bfb38",
+    "sheets": [
+      "LeadershipDecisionFramework",
+      "Governance&Autonomy",
+      "AutonomyLvl",
+      "ScopeAlignment",
+      "LocalPolicyRules",
+      "BIRG_2016"
+    ],
+    "rules": 13,
+    "source_file_preserved": true
+  },
+  "frozen_assets": {
+    "sha256": "ea79ca22802bdc68e6b37e8e3485328aaaa67ac68e9ddf021b6123fbf76a4cf0",
+    "bytes": 17965635,
+    "members": 333
+  },
+  "repository": "https://github.com/markwitt90/ai-emergency-management",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 96,
+      "sha256": "77ff1c970f8f56f61501b7f1619357568f85d559c1ea385b65901003606a3b04"
+    },
+    {
+      "path": "camp_fire_decision_support.html",
+      "bytes": 1717010,
+      "sha256": "73313c2fee5ffd505a1ccec114bcd88149945639bd20414a973041a69d2833a4"
+    },
+    {
+      "path": "camp_fire_decision_support.ipynb",
+      "bytes": 1611515,
+      "sha256": "dca13a69652d0dd6766ab8318876d4196e52359ac192a21358894e93d59c531a"
+    },
+    {
+      "path": "camp_fire_team_assets_2026-10-09.zip",
+      "bytes": 17965635,
+      "sha256": "ea79ca22802bdc68e6b37e8e3485328aaaa67ac68e9ddf021b6123fbf76a4cf0"
+    },
+    {
+      "path": "PrjC_Frameworks_wPolicyMapping_LocalPolicy.xlsx",
+      "bytes": 53021,
+      "sha256": "69f434f3223c45511a5fffa52046a1b6c2d7d688e7675f5f1f8eb290d99bfb38"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6973,
+      "sha256": "fbacc26439d8264c7e74bc6f54e896b865ad245783d4aa19f536245f9a89664e"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 354,
+      "sha256": "5c9391e86021f29b0f2d4483d93c19533780b5d47feb291f9c06372d93769abb"
+    }
+  ],
+  "loader_check": {
+    "passed": true,
+    "cases": 198,
+    "observations": 2664,
+    "linked_updates": 328,
+    "verified_archive_files": 333,
+    "policy_rules": 13,
+    "google_authentication_used": false,
+    "training_or_simulation_executed": false,
+    "gpu_generation_tested": false
+  }
+}
