@@ -5,18 +5,16 @@ This research prototype explores whether incoming reports, historical policy and
 ## Start here
 
 - **Stakeholder report:** download and open [camp_fire_decision_support.html](camp_fire_decision_support.html). It presents the supplied notebook's saved outputs without requiring Python. It is a static report, not a live dispatcher interface.
-- **Engineering notebook:** [camp_fire_decision_support.ipynb](camp_fire_decision_support.ipynb). This is a portability-only adaptation of the team notebook modified December 5, not the older November 20 all-layer notebook.
+- **Engineering notebook:** [camp_fire_decision_support.ipynb](camp_fire_decision_support.ipynb). Includes the data overview, analysis, model comparisons and policy-supported prototype.
 - **Policy workbook:** [PrjC_Frameworks_wPolicyMapping_LocalPolicy.xlsx](PrjC_Frameworks_wPolicyMapping_LocalPolicy.xlsx). The LocalPolicyRules sheet contains LOCAL-001 through LOCAL-013. Source wording and review statuses remain unchanged.
 - **Research inputs and code:** [camp_fire_team_assets_2026-10-09.zip](camp_fire_team_assets_2026-10-09.zip). This required frozen dependency includes dataframes, scripts, geographic inputs, prior evaluations and source registers. Its date identifies its data/code release, not the main notebook version.
 - **Provenance:** [SOURCE_REGISTER.json](SOURCE_REGISTER.json) records source hashes, packaging changes and checks.
 
-The repository contains one current notebook and its dependencies. Earlier root-level notebooks/packages remain available through Git history, rather than alongside the current handoff.
-
-## What the selected notebook demonstrates
+## What the notebook demonstrates
 
 The first portion reconstructs source evidence and overlapping missions, fits baseline report readers, retrieves policy, tracks finite vehicles/crews and evaluates scenario allocation. The comparison section examines text rules, supervised models and pretrained language models. The appended Qwen3-4B-Instruct-2507 prototype loads the local-policy workbook, interprets a synthetic report, returns supporting quotations and policy references, identifies missing information, and flags human review.
 
-That appended prototype is separate from the original full-event allocation replay. Its separately defined task/resource policy checks are not called by run_layer1. This selected December 5 file does not contain the real-case batch runner or human-element synthetic benchmark from the separately named all-layer notebook. We do not silently merge those versions.
+The appended policy-supported prototype is demonstrated separately from the full-event allocation replay. Its additional task/resource policy checks are not connected to `run_layer1`. The results below therefore do not establish performance of a fully integrated Qwen, policy and human-review workflow.
 
 ## Read the results with the correct population
 
@@ -40,7 +38,7 @@ Finite resources, uncertain receipt times, provisional links and assumed travel/
 4. Run the evidence/baseline sections in order. These analysis cells refit models and write outputs in the working directory.
 5. The appended Qwen section requires compatible CUDA hardware and installs Transformers, Accelerate and bitsandbytes in its own cell. Model weights download from Hugging Face and are not stored here. GPU compatibility and a fresh complete notebook run have not been verified for this handoff.
 
-The setup works locally without Google credentials when the bundled ZIP is present. If you open only the notebook in Colab, upload the ZIP and workbook into the runtime first, or use the existing authorized Drive fallback for the ZIP. Each runtime has its own working files. Colab edits do not automatically update this repository.
+The setup works locally without Google credentials when the bundled ZIP is present. If you open only the notebook in Colab, upload the ZIP and workbook into the runtime first, or use the existing authorized Drive fallback for the ZIP. Each runtime has its own working files.
 
 ## Policies, data and attribution
 
@@ -52,6 +50,3 @@ Map data: © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.or
 
 This is a research and stakeholder-review prototype. It has no live dispatch authority and establishes no real-world lives saved, property protected or faster aid.
 
-## Sharing and version control
-
-The GitHub repository remains private. A stakeholder needs repository access to use its links or can receive a downloaded repository ZIP through an authorized channel. This handoff does not change sharing or repository visibility. Keep stakeholder feedback and proposed code changes in GitHub so the team has one authoritative version.

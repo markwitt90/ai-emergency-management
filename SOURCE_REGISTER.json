@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6973,
-      "sha256": "fbacc26439d8264c7e74bc6f54e896b865ad245783d4aa19f536245f9a89664e"
+      "bytes": 6249,
+      "sha256": "79b3206a4146671e3f34d5398f82a1e9da30a074dda33818aedab6985565eb31"
     },
     {
       "path": "requirements.txt",
@@ -98,5 +98,6 @@
     "google_authentication_used": false,
     "training_or_simulation_executed": false,
     "gpu_generation_tested": false
-  }
+  },
+  "readme_update": "Remove internal sharing/version-control directions and version-selection commentary; retain scientific limitations. No notebook or research data changes."
 }
